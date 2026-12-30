@@ -11,10 +11,10 @@ A native Android app in Kotlin, with Jetpack Compose for screens and an on-phone
 | Android Gradle Plugin | [9.5.x](https://developer.android.com/studio/releases/gradle-plugin) | Needs Gradle 9.6.0 and JDK 17 |
 | Compose BOM | [2026.12.00](https://developer.android.com/develop/ui/compose/bom) | Sets all Compose library versions |
 | Room | [2.8.5](https://developer.android.com/jetpack/androidx/releases/room) | Uses KSP to generate code |
-| Kotlin and KSP | Newest pair that works together | Kotlin 2.5.0 is out, but KSP support for it is unconfirmed. T001 settles this with a real build |
+| Kotlin and KSP | 2.4.21 and 2.3.16 | Kotlin 2.5.0 is out, but KSP support for it is unconfirmed |
 | Android versions | Minimum API 26, target API 37 | API 26 is Android 8.0 |
 
-Versions were checked on 30 December 2026. T001 pins the exact set in `gradle/libs.versions.toml`.
+Versions were checked on 30 December 2026. The exact set is in `gradle/libs.versions.toml`.
 
 ## Structure
 
@@ -33,8 +33,9 @@ flowchart LR
 core/src/main/kotlin/     problem generators, set builder, scoring, level and streak rules
 core/src/test/kotlin/     unit tests for all of the above
 app/src/main/kotlin/      database, repository, view models, screens
-app/src/androidTest/      database and screen tests
-.github/workflows/        test and APK build
+app/src/test/kotlin/      database and screen tests, run without a phone by Robolectric
+scripts/phone_check.py    plays a full session on an emulator, like a child would
+.github/workflows/        tests, APK build and emulator check
 ```
 
 ## Problem generators
@@ -73,7 +74,7 @@ interface ProblemGenerator {
 ## Building a set
 
 1. Work out the counts: 70% current level, 30% review.
-2. At Level 2, fill a quarter of the whole set with money problems, taken from the current-level share.
+2. Money has six problem types, one for each kind in the money rules. At Level 2, fill a quarter of the whole set with money problems, taken from the current-level share.
 3. Spread the rest of the current-level share evenly over that level's other types.
 4. Fill up to half the review share from recently missed types, and the rest from earlier levels. Money problems never exceed a quarter of the set.
 5. If a question is already in the set, draw again. Each level has only three fraction-to-percent questions, so that type stops at three and other types fill the gap.

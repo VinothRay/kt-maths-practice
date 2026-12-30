@@ -9,7 +9,9 @@ val keystorePath: String? = System.getenv("SIGNING_KEYSTORE")
 
 android {
     namespace = "mathspractice.app"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         // Never change this: Android would treat the app as a different one, without its saved progress.
