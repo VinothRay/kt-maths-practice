@@ -5,7 +5,6 @@ plugins {
 }
 
 val buildNumber = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
-val keystorePath: String? = System.getenv("SIGNING_KEYSTORE")
 
 android {
     namespace = "mathspractice.app"
@@ -22,21 +21,10 @@ android {
         versionName = "1.0.$buildNumber"
     }
 
-    signingConfigs {
-        if (keystorePath != null) {
-            create("release") {
-                storeFile = file(keystorePath)
-                storePassword = System.getenv("SIGNING_PASSWORD")
-                keyAlias = "maths-practice"
-                keyPassword = System.getenv("SIGNING_PASSWORD")
-            }
-        }
-    }
-
     buildTypes {
         release {
+            // Signed after the build, so the key never touches Gradle. See .github/workflows/build.yml.
             isMinifyEnabled = false
-            signingConfig = signingConfigs.findByName("release")
         }
     }
 

@@ -73,3 +73,35 @@ jobs:
         with:
           name: screenshots
           path: screenshots
+
+  # Main only. With the signing key saved as repository secrets, this publishes an app file that phones can
+  # install. Without it, the unsigned file waits in a draft release to be signed by hand.
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: phone-check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: v1.0.${{ github.run_number }}
+      KEY: ${{ secrets.SIGNING_KEY_BASE64 }}
+      SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+    steps:
+      - uses: actions/download-artifact@v7
+      - name: Create the release
+        run: |
+          (cd screenshots && zip -q ../screenshots.zip *.png)
+          if [ -n "$KEY" ]; then
+            tools="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)"
+            echo "$KEY" | base64 -d > "$RUNNER_TEMP/key.p12"
+            "$tools/apksigner" sign --ks "$RUNNER_TEMP/key.p12" --ks-pass env:SIGNING_PASSWORD \
+              --out maths-practice.apk app/*.apk
+            rm "$RUNNER_TEMP/key.p12"
+            gh release create "$TAG" maths-practice.apk screenshots.zip --target "$GITHUB_SHA" --title "Maths Practice $TAG" \
+              --notes "Download maths-practice.apk on the phone and open it to install."
+          else
+            mv app/*.apk unsigned.apk
+            gh release create "$TAG" unsigned.apk screenshots.zip --draft --target "$GITHUB_SHA" --title "Maths Practice $TAG"
+          fi
