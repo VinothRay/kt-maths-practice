@@ -6,7 +6,7 @@ An offline Android app that gives a Grade 3 child a fresh set of 20 to 50 maths 
 
 It needs Android 8.0 or newer.
 
-1. On the phone, open [the latest release](https://github.com/VinothRay/kt-maths-practice/releases/latest) and tap **maths-practice.apk**.
+1. On the phone, tap [download maths-practice.apk](https://github.com/VinothRay/kt-maths-practice/raw/downloads/maths-practice.apk).
 2. Open the downloaded file. If Android asks, allow your browser to install apps, then go back and tap **Install**.
 3. If Play Protect offers to scan the app, let it scan, then continue.
 4. Open **Maths Practice** and tap **For parents** to choose a PIN before handing over the phone.
@@ -23,4 +23,4 @@ The app is written from its [spec](specs/001-daily-percent/spec.md), [plan](spec
 
 ## Signing key
 
-Every release must be signed with the same key, or phones will refuse the update. Once the key is saved under **Settings > Secrets and variables > Actions** as `SIGNING_KEY_BASE64` and `SIGNING_PASSWORD`, each push to `main` publishes a signed release by itself. Until then, builds wait in a draft release to be signed by hand. The key is never stored in this repository.
+Every release must be signed with the same key, or phones will refuse the update. Once the key is saved under **Settings > Secrets and variables > Actions** as `SIGNING_KEY_BASE64` and `SIGNING_PASSWORD`, each push to `main` publishes a signed release by itself. Until then, builds wait in a draft release to be signed by hand, and the signed file goes on the `downloads` branch. The key is never stored in this repository.

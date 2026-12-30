@@ -89,16 +89,16 @@ Two more rules follow from "every problem needs two steps":
 ## Acceptance criteria
 
 - [ ] **AC1.** With airplane mode on, a full session of 20 problems runs from start to finish.
-- [ ] **AC2.** Two sessions on different days never share the same problem order.
-- [ ] **AC3.** Every generated answer is a whole number from 0 to 1,000.
-- [ ] **AC4.** Every money word problem follows the money rules, and a wrong answer shows both steps.
+- [x] **AC2.** Two sessions on different days never share the same problem order.
+- [x] **AC3.** Every generated answer is a whole number from 0 to 1,000.
+- [x] **AC4.** Every money word problem follows the money rules, and a wrong answer shows both steps.
 - [ ] **AC5.** Results survive closing the app and restarting the phone.
-- [ ] **AC6.** The progress screen shows the last 30 days of accuracy and the current streak.
+- [x] **AC6.** The progress screen shows the last 30 days of accuracy and the current streak.
 - [ ] **AC7.** Answer buttons are at least 8 mm tall and text is readable at arm's length.
-- [ ] **AC8.** Every set follows the mix in R3 to R6 at each level and each set size.
-- [ ] **AC9.** A session paused midway resumes at the same problem that day, and is dropped the next day.
-- [ ] **AC10.** The level rises after the third session in a row at 90% or better, and not before.
-- [ ] **AC11.** Settings and progress cannot be opened without the PIN, and a changed set size, level or name shows in the next session.
+- [x] **AC8.** Every set follows the mix in R3 to R6 at each level and each set size.
+- [x] **AC9.** A session paused midway resumes at the same problem that day, and is dropped the next day.
+- [x] **AC10.** The level rises after the third session in a row at 90% or better, and not before.
+- [x] **AC11.** Settings and progress cannot be opened without the PIN, and a changed set size, level or name shows in the next session.
 
 ## Out of scope
 
