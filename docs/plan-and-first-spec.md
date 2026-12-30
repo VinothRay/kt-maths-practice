@@ -9,7 +9,7 @@ We build a mental maths practice app that runs entirely on an Android phone, wit
 **Age fit.** The Cambridge Primary Mathematics framework (0096) introduces percentages in Stage 4 (objective 4Nf.06: “understand percentage as the number of parts in each hundred”). A Grade 3 child works on Stage 3 fractions: halves, quarters, three-quarters, thirds and tenths, used as operators on a quantity (3Nf.05) and as equivalents (3Nf.06). So the “percentages” topic is built as a ladder:
 
 1. **Level 1 (Stage 3):** fractions of amounts. “Half of 40”, “a quarter of 20”, “a tenth of 70”.
-2. **Level 2 (Stage 3 to 4 bridge):** the same idea named as percent. “50% of 40”, “25% of 20”, “10% of 70”, “100% of 9”.
+2. **Level 2 (Stage 3 to 4 bridge):** the same idea named as percent. “50% of 40”, “25% of 20”, “10% of 70”, “100% of 9”. It also has two-step money word problems, such as working out the change from a store.
 3. **Level 3 (Stage 4 to 5):** combined percents and fraction-percent equivalents. “20% of 50”, “75% of 80”, “1/4 = ?%”.
 
 The child starts at Level 1 and moves up only after steady accuracy, so the app stays challenging without becoming discouraging. Source: [Cambridge Primary Mathematics Curriculum Framework 0096](https://josefs-international.squarespace.com/s/Cambridge-Primary-Mathematics-Curriculum-Framework-0096_tcm142-592530.pdf).
@@ -51,7 +51,7 @@ The child opens the app once a day, answers a fresh set of 20 problems (adjustab
 1. As the child, I tap **Start today’s practice** and get a new set of problems, so I never memorise answers.
 2. As the child, I type an answer on a big number pad and learn straight away if it is right, with the correct answer shown when it is not.
 3. As the child, I see a score, a star rating and my streak of practice days at the end.
-4. As the parent, I set the number of problems (20, 30, 40 or 50) and the starting level behind a simple parent lock.
+4. As the parent, I set the number of problems (20, 30, 40 or 50), the starting level and the name used in word problems behind a simple parent lock.
 5. As the parent, I see a progress screen: accuracy per day, average time per problem, and which problem types are weakest.
 
 ### Rules
@@ -59,6 +59,7 @@ The child opens the app once a day, answers a fresh set of 20 problems (adjustab
 - Problems are generated on the phone from templates, not a fixed list. Numbers are chosen so every answer is a whole number.
 - Each session mixes about 70% problems at the current level and 30% review of earlier levels and recently missed types.
 - Answers are whole numbers typed on an on-screen pad; no multiple choice, so the child must compute.
+- At Level 2, about 5 of every 20 problems are money word problems.
 - The level goes up after 3 sessions in a row at 90% accuracy or better; it never goes down automatically.
 - A session paused midway resumes where it stopped on the same day.
 - The streak counts calendar days with at least one finished session.
@@ -72,6 +73,7 @@ The child opens the app once a day, answers a fresh set of 20 problems (adjustab
 | 1 | Tenth of a multiple of 10 | A tenth of 90 | 9 |
 | 2 | 50%, 25%, 10%, 100% of a number | 25% of 60 | 15 |
 | 2 | Fraction to percent | 1/2 = ?% | 50 |
+| 2 | Money word problem, two steps ([types and samples](level-2-money-word-problems.md)) | Mia has 200 rs and buys 2 apples for 75 rs each. How much does she get back? | 50 |
 | 3 | 20%, 5%, 75% of a number | 75% of 40 | 30 |
 | 3 | Word problem | 10% of 30 sweets are red. How many? | 3 |
 
@@ -80,6 +82,7 @@ The child opens the app once a day, answers a fresh set of 20 problems (adjustab
 - [ ] With airplane mode on, a full session of 20 problems runs from start to finish.
 - [ ] Two sessions on different days never share the same problem order.
 - [ ] Every generated answer is a whole number from 0 to 1,000.
+- [ ] Every money word problem follows the rules in [Level 2: money word problems](level-2-money-word-problems.md), and a wrong answer shows both steps.
 - [ ] Results survive closing the app and restarting the phone.
 - [ ] The progress screen shows the last 30 days of accuracy and the current streak.
 - [ ] Answer buttons are at least 48 dp tall and text is readable at arm’s length.
