@@ -1,0 +1,75 @@
+name: Build
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Install the Android SDK
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" > /dev/null
+      - name: Test and build
+        run: ./gradlew :core:test :app:testDebugUnitTest :app:lintRelease :app:assembleRelease --continue
+      - name: Check that the app cannot use the internet
+        run: |
+          aapt2="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2"
+          "$aapt2" dump permissions app/build/outputs/apk/release/*.apk | tee permissions.txt
+          ! grep -q 'android.permission.INTERNET' permissions.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: app
+          path: app/build/outputs/apk/release/*.apk
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: reports
+          path: "*/build/reports"
+
+  phone-check:
+    needs: test-and-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: app
+          path: apk
+      - name: Sign with a throwaway key, for this test only
+        run: |
+          tools="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)"
+          keytool -genkeypair -keystore test.p12 -storepass testing -alias test -keyalg RSA -dname CN=Test
+          "$tools/apksigner" sign --ks test.p12 --ks-pass pass:testing --out test.apk apk/*.apk
+      - name: Allow the emulator to use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: python3 scripts/phone_check.py test.apk screenshots
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots
+          path: screenshots

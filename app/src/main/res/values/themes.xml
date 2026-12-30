@@ -1,0 +1,7 @@
+<resources>
+    <color name="paper">#FFF9EE</color>
+    <color name="leaf">#0B6E69</color>
+    <style name="Theme.MathsPractice" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/paper</item>
+    </style>
+</resources>
