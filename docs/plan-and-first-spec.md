@@ -2,6 +2,8 @@
 
 Dec 20, 2026 · @Vinoth
 
+> **Now split into build files.** This page is the background and roadmap. For what gets built, use the [project rules](../specs/constitution.md), [spec](../specs/001-daily-percent/spec.md), [plan](../specs/001-daily-percent/plan.md) and [tasks](../specs/001-daily-percent/tasks.md). Where they differ from this page, the build files win.
+
 ## Summary and scope
 
 We build a mental maths practice app that runs entirely on an Android phone, with no server, no login and no internet. The first feature is a daily practice session of 20 to 50 problems with progress tracking; aptitude practice comes in a later phase.
